@@ -1,0 +1,74 @@
+[gd_scene load_steps=10 format=3 uid="uid://dq2rgqwcofcj5"]
+
+[ext_resource type="Script" uid="uid://ci2ey2wfkr3gy" path="res://scenes/mario.gd" id="1_bvgp0"]
+[ext_resource type="Texture2D" uid="uid://bckgg6ek1p4es" path="res://assets/Mario Bros.png" id="1_keuod"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bvgp0"]
+atlas = ExtResource("1_keuod")
+region = Rect2(0, 5, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gbmu"]
+atlas = ExtResource("1_keuod")
+region = Rect2(95, 0, 19, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnd63"]
+atlas = ExtResource("1_keuod")
+region = Rect2(19, 0, 19, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgcl4"]
+atlas = ExtResource("1_keuod")
+region = Rect2(38, 0, 19, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cjj4f"]
+atlas = ExtResource("1_keuod")
+region = Rect2(57, 0, 19, 28)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5gbmu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bvgp0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5gbmu")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnd63")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgcl4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cjj4f")
+}],
+"loop": true,
+"name": &"run",
+"speed": 8.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wnd63"]
+radius = 5.0
+height = 16.0
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_bvgp0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -0.75)
+scale = Vector2(1, 1.0238096)
+sprite_frames = SubResource("SpriteFrames_5gbmu")
+frame_progress = 0.40656224
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("CapsuleShape2D_wnd63")

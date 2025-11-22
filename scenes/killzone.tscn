@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dqtvn301f6317"]
+
+[ext_resource type="Script" uid="uid://cr217v6i2qdb7" path="res://scripts/killzone.gd" id="1_xlapc"]
+
+[node name="Killzone" type="Area2D"]
+script = ExtResource("1_xlapc")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

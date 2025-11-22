@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://g6cxrdcf33qh"]
+
+[ext_resource type="Script" uid="uid://hudscript" path="res://scripts/hud.gd" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 2.0
+offset_top = -4.0
+offset_right = 63.0
+offset_bottom = 19.0
+text = "Score: 0"
